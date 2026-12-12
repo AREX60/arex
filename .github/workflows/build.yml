@@ -12,7 +12,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 7.6.4
-      - run: unzip -o AREX-Client-1.16.5.zip && gradle build
+      - run: |
+          unzip -o AREX-Client-1.16.5.zip
+          sed -i 's/drawCenteredString(m, textRenderer, "AREX CLIENT", width \/ 2/drawStringWithShadow(m, textRenderer, "AREX CLIENT", width \/ 2 - 33/' src/main/java/dev/arex/Menu.java
+          gradle build
       - uses: actions/upload-artifact@v4
         with:
           name: arex-client
